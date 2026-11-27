@@ -71,3 +71,14 @@
   - `ldm_base_in_list`: LDM with the base register in the list.
   - `push_pop_all`: PUSH and POP with all low registers.
   - `fault_bus_push`: PUSH past the bottom of RAM gives a BUS fault.
+
+### Member C: Farah Habib
+- Added the CP3 SVC services to `machine.cpp`:
+  - `READ` (0x22): reads from stdin into memory, sharing the input with GETCHAR and GETINT.
+    A bad descriptor returns -9; at end of input it returns 0 and leaves the buffer alone.
+  - `WRITE` (0x23): writes a block of memory to stdout or stderr.
+  - `INSTRET` (0x30): number of instructions retired, counting the SVC itself.
+- Test programs in `tests/`: `io_edge_cases` (READ and WRITE edge cases) and
+  `fault_bus_read_into_rom` (READ into ROM gives a BUS fault).
+- Makefile: added `test-cp3` and `test-final`.
+- `README.md` with the build, run and test instructions.

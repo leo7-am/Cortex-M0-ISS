@@ -15,6 +15,12 @@ test-cp1: iss
 test-cp2: iss
 	$(TESTS) cp2
 
+test-cp3: iss
+	$(TESTS) cp3
+
+test-final: iss
+	$(TESTS) final
+
 # our own test programs in tests/
 test-ours: iss
 	$(TESTS) $(abspath tests)
@@ -22,4 +28,4 @@ test-ours: iss
 clean:
 	rm -f iss iss.exe *.o
 
-.PHONY: test-cp1 test-cp2 test-ours clean
+.PHONY: test-cp1 test-cp2 test-cp3 test-final test-ours clean
