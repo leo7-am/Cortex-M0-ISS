@@ -9,7 +9,7 @@
 static const char *REG[16] = { "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7","r8", "r9", "r10", "r11", "r12", "sp", "lr", "pc" };
 static const char *COND[16] = { "eq", "ne", "cs", "cc", "mi", "pl", "vs", "vc", "hi", "ls", "ge", "lt", "gt", "le", "al", "nv" };
 
-// Bits hi..lo of v, like the manual's v<hi:lo>.
+// returns bits from hi to lo
 static uint32_t bits(uint32_t v, int hi, int lo)
 {
     return (v >> lo) & ((1u << (hi - lo + 1)) - 1);
@@ -28,7 +28,7 @@ Insn decode(uint32_t pc, uint16_t hw, uint16_t hw2)
     int r8 = bits(hw, 10, 8);                 // register in bits 10..8
     uint32_t imm8 = bits(hw, 7, 0), imm5 = bits(hw, 10, 6);
     bool load = bits(hw, 11, 11);             // L bit of load/store forms
-    in.rd = lo3;                              // most forms put rd in bits 2..0
+    in.rd = lo3;                              // most forms put rd in bits 2-0
 
     // 32-bit (first 5 bits 11101, 11110 or 11111): only BL is in our subset.
     if ((hw >> 11) >= 0x1D) {

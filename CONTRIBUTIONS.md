@@ -63,3 +63,11 @@
 - Makefile: builds every `.cpp` file, adds `test-cp2` and `test-ours`. Added `.gitignore`
   and stopped tracking `iss.exe` and `iss.pdb`.
 - Test programs in `tests/`: `getint_rules`, `fault_unaligned_rom_store`.
+
+## CP3
+
+### Member A: Marwan Aboelnour
+- Wrote three test programs:
+  - `ldm_base_in_list`: LDM with the base register in the list.
+  - `push_pop_all`: PUSH and POP with all low registers.
+  - `fault_bus_push`: PUSH past the bottom of RAM gives a BUS fault.

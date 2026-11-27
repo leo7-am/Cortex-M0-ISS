@@ -28,7 +28,7 @@ enum Op {
 
 struct Insn {
     Op       op = UNDEF;
-    int      size = 2;              // bytes: 2, or 4 for BL
+    int      size = 2;              // bytes
     int      rd = 0, rn = 0, rm = 0;
     uint32_t imm = 0;               // immediate, already scaled (e.g. word offset * 4)
     int      cond = 0;              // condition for B_COND

@@ -37,7 +37,7 @@ void execute()
 
     //Member A: loads and stores 
     // Address = base register + immediate. For the sp forms the decoder already
-    // set rn = 13 (sp), so they work the same way.
+    // set rn = 13 (sp) so they work the same way
     case LDR_IMM:
     case LDR_SP:   set_reg(in.rd, mem_read(r[in.rn] + in.imm, 4)); 
         break;
