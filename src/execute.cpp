@@ -129,7 +129,7 @@ void execute()
         break;
     }
 
-    default:                                     // the rest is Member B's, in alu.cpp
+    default:                                     // everything else is in alu.cpp
         if (!execute_alu(in, pc, next))
             fault("UNDEFINED");
     }

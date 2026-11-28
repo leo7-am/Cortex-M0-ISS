@@ -38,8 +38,12 @@ static uint32_t add_with_carry(uint32_t x, uint32_t y, int carry_in)
 */
 static uint32_t shift_lsl(uint32_t x, uint32_t n)
 {
-    if (n == 0) return x;
-    if (n < 32) { C = (x >> (32 - n)) & 1; return x << n; }
+    if (n == 0)
+        return x;
+    if (n < 32) {
+        C = (x >> (32 - n)) & 1;
+        return x << n;
+    }
     C = (n == 32) ? (x & 1) : 0;
     return 0;
 }
@@ -49,8 +53,12 @@ static uint32_t shift_lsl(uint32_t x, uint32_t n)
 */
 static uint32_t shift_lsr(uint32_t x, uint32_t n)
 {
-    if (n == 0) return x;
-    if (n < 32) { C = (x >> (n - 1)) & 1; return x >> n; }
+    if (n == 0)
+        return x;
+    if (n < 32) {
+        C = (x >> (n - 1)) & 1;
+        return x >> n;
+    }
     C = (n == 32) ? (x >> 31) : 0;
     return 0;
 }
@@ -60,8 +68,12 @@ static uint32_t shift_lsr(uint32_t x, uint32_t n)
 */
 static uint32_t shift_asr(uint32_t x, uint32_t n)
 {
-    if (n == 0) return x;
-    if (n < 32) { C = (x >> (n - 1)) & 1; return (uint32_t)((int32_t)x >> n); }
+    if (n == 0)
+        return x;
+    if (n < 32) {
+        C = (x >> (n - 1)) & 1;
+        return (uint32_t)((int32_t)x >> n);
+    }
     C = x >> 31;
     return C ? 0xFFFFFFFFu : 0;
 }
@@ -71,9 +83,11 @@ static uint32_t shift_asr(uint32_t x, uint32_t n)
 */
 static uint32_t shift_ror(uint32_t x, uint32_t n)
 {
-    if (n == 0) return x;
+    if (n == 0)
+        return x;
     n &= 31;
-    if (n) x = (x >> n) | (x << (32 - n));
+    if (n != 0)
+        x = (x >> n) | (x << (32 - n));
     C = x >> 31;
     return x;
 }
@@ -84,45 +98,49 @@ static uint32_t shift_ror(uint32_t x, uint32_t n)
 static bool cond_passed(int cond)
 {
     switch (cond) {
-    case 0x0: return Z;                  // eq
-    case 0x1: return !Z;                 // ne
-    case 0x2: return C;                  // cs
-    case 0x3: return !C;                 // cc
-    case 0x4: return N;                  // mi
-    case 0x5: return !N;                 // pl
-    case 0x6: return V;                  // vs
-    case 0x7: return !V;                 // vc
-    case 0x8: return C && !Z;            // hi
-    case 0x9: return !C || Z;            // ls
-    case 0xA: return N == V;             // ge
-    case 0xB: return N != V;             // lt
-    case 0xC: return !Z && N == V;       // gt
-    case 0xD: return Z || N != V;        // le
+    case 0x0: return Z;                 // eq
+    case 0x1: return !Z;                // ne
+    case 0x2: return C;                 // cs
+    case 0x3: return !C;                // cc
+    case 0x4: return N;                 // mi
+    case 0x5: return !N;                // pl
+    case 0x6: return V;                 // vs
+    case 0x7: return !V;                // vc
+    case 0x8: return C && !Z;           // hi
+    case 0x9: return !C || Z;           // ls
+    case 0xA: return N == V;            // ge
+    case 0xB: return N != V;            // lt
+    case 0xC: return !Z && N == V;      // gt
+    case 0xD: return Z || N != V;       // le
     }
     return false;
 }
 
 /* Input: in, the decoded instruction, pc, its address, and next, the address of the
    next instruction.
-   Output: true if the instruction was one of Member B's and it ran, false if not.
-   Runs moves, arithmetic, logic, compares, shifts, extends and branches. A branch
-   changes next and calls taken_branch() for the cycle count.
+   Output: true if it was a move, arithmetic, logic, compare, shift, extend or branch
+   instruction and it ran, false if not. A branch changes next and calls
+   taken_branch() for the cycle count.
 */
 bool execute_alu(const Insn &in, uint32_t pc, uint32_t &next)
 {
     switch (in.op) {
     // moves
-    case MOVS_REG:                               // movs rd, rm
+    case MOVS_REG:
         set_reg(in.rd, r[in.rm]);
         set_nz(r[in.rd]);
         break;
-    case MOV: {                                  // mov rd, rm (any registers, flags kept)
+    case MOV: {
         uint32_t value = reg_value(in.rm);
-        if (in.rd == 15) { next = value & ~1u; taken_branch(); }
-        else set_reg(in.rd, value);
+        if (in.rd == 15) {
+            next = value & ~1u;
+            taken_branch();
+        } else {
+            set_reg(in.rd, value);
+        }
         break;
     }
-    case MVNS:                                   // mvns rd, rm
+    case MVNS:
         set_reg(in.rd, ~r[in.rm]);
         set_nz(r[in.rd]);
         break;
@@ -139,20 +157,24 @@ bool execute_alu(const Insn &in, uint32_t pc, uint32_t &next)
     case ADCS:      set_reg(in.rd, add_with_carry(r[in.rn], r[in.rm], C));      break;
     case SBCS:      set_reg(in.rd, add_with_carry(r[in.rn], ~r[in.rm], C));     break;
     case NEGS:      set_reg(in.rd, add_with_carry(~r[in.rm], 0, 1));            break;
-    case MULS:                                   // only N and Z change
+    case MULS:
         set_reg(in.rd, r[in.rn] * r[in.rm]);
         set_nz(r[in.rd]);
         break;
-    case ADD_HI: {                               // add rd, rm (flags kept)
+    case ADD_HI: {
         uint32_t value = reg_value(in.rn) + reg_value(in.rm);
-        if (in.rd == 15) { next = value & ~1u; taken_branch(); }
-        else set_reg(in.rd, value);
+        if (in.rd == 15) {
+            next = value & ~1u;
+            taken_branch();
+        } else {
+            set_reg(in.rd, value);
+        }
         break;
     }
-    case ADD_RD_SP: set_reg(in.rd, r[13] + in.imm); break;   // add rd, sp, #imm
-    case ADD_SP:    set_reg(13, r[13] + in.imm);    break;   // add sp, #imm
-    case SUB_SP:    set_reg(13, r[13] - in.imm);    break;   // sub sp, #imm
-    case ADR:       set_reg(in.rd, in.target);      break;   // decoder worked out the address
+    case ADD_RD_SP: set_reg(in.rd, r[13] + in.imm); break;
+    case ADD_SP:    set_reg(13, r[13] + in.imm);    break;
+    case SUB_SP:    set_reg(13, r[13] - in.imm);    break;
+    case ADR:       set_reg(in.rd, in.target);      break;
 
     // logic and compare
     case ANDS: set_reg(in.rd, r[in.rn] & r[in.rm]);  set_nz(r[in.rd]); break;
@@ -164,17 +186,17 @@ bool execute_alu(const Insn &in, uint32_t pc, uint32_t &next)
     case CMP:     add_with_carry(reg_value(in.rn), ~reg_value(in.rm), 1); break;
     case CMN:     add_with_carry(r[in.rn], r[in.rm], 0); break;
 
-    // shifts (immediate amounts: the decoder already turned #0 into #32)
+    // shifts by an immediate (the decoder already turned #0 into #32)
     case LSLS_IMM: set_reg(in.rd, shift_lsl(r[in.rm], in.imm)); set_nz(r[in.rd]); break;
     case LSRS_IMM: set_reg(in.rd, shift_lsr(r[in.rm], in.imm)); set_nz(r[in.rd]); break;
     case ASRS_IMM: set_reg(in.rd, shift_asr(r[in.rm], in.imm)); set_nz(r[in.rd]); break;
-    // register amounts: only the bottom byte of rm counts
+    // shifts by a register: only the bottom byte of rm counts
     case LSLS_REG: set_reg(in.rd, shift_lsl(r[in.rd], r[in.rm] & 0xFF)); set_nz(r[in.rd]); break;
     case LSRS_REG: set_reg(in.rd, shift_lsr(r[in.rd], r[in.rm] & 0xFF)); set_nz(r[in.rd]); break;
     case ASRS_REG: set_reg(in.rd, shift_asr(r[in.rd], r[in.rm] & 0xFF)); set_nz(r[in.rd]); break;
     case RORS:     set_reg(in.rd, shift_ror(r[in.rd], r[in.rm] & 0xFF)); set_nz(r[in.rd]); break;
 
-    // extend and reverse (flags kept)
+    // extend and reverse
     case SXTB: set_reg(in.rd, (uint32_t)(int32_t)(int8_t)r[in.rm]);  break;
     case SXTH: set_reg(in.rd, (uint32_t)(int32_t)(int16_t)r[in.rm]); break;
     case UXTB: set_reg(in.rd, r[in.rm] & 0xFF);   break;
@@ -186,20 +208,25 @@ bool execute_alu(const Insn &in, uint32_t pc, uint32_t &next)
     }
 
     // branches
-    case B_COND:                                 // b<cond> label
-        if (cond_passed(in.cond)) { taken_branch(); next = in.target; }
+    case B_COND:
+        if (cond_passed(in.cond)) {
+            taken_branch();
+            next = in.target;
+        }
         break;
-    case BL:                                     // bl label: lr = return address | 1
+    case BL:
         set_reg(14, (pc + 4) | 1);
         taken_branch();
         bl_extra();
         next = in.target;
         break;
     case BX:
-    case BLX: {                                  // bx rm / blx rm: bit 0 must be 1
+    case BLX: {
         uint32_t target = reg_value(in.rm);
-        if (!(target & 1)) fault("INVSTATE");   // check first: a fault leaves lr alone
-        if (in.op == BLX) set_reg(14, (pc + 2) | 1);
+        if (!(target & 1))
+            fault("INVSTATE");
+        if (in.op == BLX)
+            set_reg(14, (pc + 2) | 1);
         taken_branch();
         next = target & ~1u;
         break;

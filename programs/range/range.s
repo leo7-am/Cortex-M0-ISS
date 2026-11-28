@@ -1,6 +1,6 @@
 @ main(void) is not used: entry is _start.
 @
-@ CP1 program (Member B): HW3 problem 1 rewritten in Thumb.
+@ HW3 problem 1 rewritten in Thumb.
 @ Reads the first value, the last value and a step, then prints how many values
 @ first, first+step, ... up to last there are and their sum (3, 11, 2 -> count 5,
 @ sum 35). A step of 0 or less is rejected. Same messages as the RARS version (1.s).

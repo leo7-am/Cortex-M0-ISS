@@ -40,9 +40,6 @@
 - `add_with_carry()` sets N, Z, C and V for every add, subtract and compare, so C is
   "no borrow" on subtraction.
 - `BX`/`BLX` check bit 0 before changing lr, so an INVSTATE fault leaves no change.
-- Organized the repository: sources moved to `src/`, kept only `public-tests/` from the
-  course kit, put each program in its own folder under `programs/`, removed `out.txt`
-  and `.DS_Store`, and updated the Makefile paths.
 
 ### Member C: Farah Habib
 - Split the simulator into files: `machine.hpp/.cpp` (my part), `execute.cpp` (where
@@ -71,6 +68,21 @@
   - `ldm_base_in_list`: LDM with the base register in the list.
   - `push_pop_all`: PUSH and POP with all low registers.
   - `fault_bus_push`: PUSH past the bottom of RAM gives a BUS fault.
+
+### Member B: Adham Abotarboush
+- Wrote six test programs, aimed at the corners the handout lists and at the two faults
+  no other test covered:
+  - `carry_overflow`: 0xFFFFFFFF + 1 and its carry, signed overflow on ADDS and SUBS,
+    and the CMP borrow. The flags are printed with MOV and branches only.
+  - `reg_shifts`: LSLS, LSRS, ASRS and RORS by a register holding 0, 31, 32, 33, 255
+    and 0x120 (only the bottom byte counts).
+  - `blx_fnptr`: calls through a function pointer with BLX, MOV pc as a plain branch,
+    and BLX lr (the target is read before lr changes).
+  - `cond_branches`: every B<cond> after signed and unsigned compares, including one
+    with signed overflow.
+  - `fault_invstate_bx`: BX to an address with bit 0 clear is INVSTATE at the BX.
+  - `fault_undefined`: BKPT, which is not in our subset, is UNDEFINED.
+- All expected output, exit status and traces come from refiss.
 
 ### Member C: Farah Habib
 - Added the CP3 SVC services to `machine.cpp`:
