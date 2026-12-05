@@ -27,6 +27,7 @@ Examples:
 ./iss --disasm programs/fib/fib.dump
 echo 10 | ./iss programs/fib/fib.dump
 echo 10 | ./iss --trace trace.txt programs/fib/fib.dump
+./iss --trace sort.trace programs/debug_demo/debug_demo.dump   # debugging aids demo
 ```
 
 Exit status: the program's EXIT status, 2 for a bad command line, 253 if the program can't
@@ -52,6 +53,6 @@ make test-ours     # our own tests in tests/
 | `src/execute.cpp`, `src/alu.cpp` | the instructions |
 | `src/machine.cpp` | memory, loader, reset, fetch loop, faults, SVC services, trace, cycles |
 | `src/iss.cpp` | command line |
-| `programs/` | our CP1 Thumb programs with their dumps |
+| `programs/` | our CP1 Thumb programs and the extension demo, with their dumps |
 | `tests/` | our test programs |
 | `public-tests/` | the course's public tests and `run_tests.py` |

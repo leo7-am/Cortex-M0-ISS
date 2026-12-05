@@ -94,3 +94,14 @@
   `fault_bus_read_into_rom` (READ into ROM gives a BUS fault).
 - Makefile: added `test-cp3` and `test-final`.
 - `README.md` with the build, run and test instructions.
+
+## Final
+
+### Member C: Farah Habib
+- Debugging aids extension: TRACE_ON, TRACE_OFF, DUMP_MEM and RAND are in `machine.cpp`
+  (written for CP2).
+- Demo program `programs/debug_demo/debug_demo.s` and its dump: fills an array of 10 words
+  with RAND, dumps it with DUMP_MEM, sorts it with insertion sort while only the sort is
+  traced, then dumps and prints it again. Its output and trace match refiss.
+- The same program as a test, `tests/debug_aids_sort`, with the expected output, stderr
+  and trace from refiss.
