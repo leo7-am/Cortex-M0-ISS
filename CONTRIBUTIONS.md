@@ -97,6 +97,12 @@
 
 ## Final
 
+### Member A: Marwan Aboelnour
+- Cycle counting extension: wrote the demo program `programs/cycles_demo/cycles_demo.s`
+  and its dump. It measures `strlen` with INSTRET and CYCLES and prints the counts; run it
+  with `--cpu m0` and `--cpu m0plus` to get the CPI on both cores. Its output and trace
+  match refiss on both cores.
+
 ### Member C: Farah Habib
 - Debugging aids extension: TRACE_ON, TRACE_OFF, DUMP_MEM and RAND are in `machine.cpp`
   (written for CP2).
