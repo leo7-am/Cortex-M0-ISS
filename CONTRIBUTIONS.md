@@ -111,3 +111,13 @@
   traced, then dumps and prints it again. Its output and trace match refiss.
 - The same program as a test, `tests/debug_aids_sort`, with the expected output, stderr
   and trace from refiss.
+
+### Bonus: Beat GCC (Member C: Farah Habib)
+- Hand-written Thumb `popcount32` (`programs/beat_gcc/popcount32.s`): clears the lowest
+  1 bit each time (`x & (x - 1)`), so it loops once per 1 bit. 16 bytes against GCC
+  -O2's 22, and fewer executed instructions for every input (495 against 1044 on the
+  10 test inputs).
+- `programs/beat_gcc/beat_gcc.c` measures both with INSTRET in one program; the results
+  and how to reproduce them are in `programs/beat_gcc/README.md`. Same output on our
+  simulator and refiss.
+- Test `tests/beat_gcc_popcount`.

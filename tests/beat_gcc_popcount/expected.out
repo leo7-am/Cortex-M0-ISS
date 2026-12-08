@@ -1,0 +1,13 @@
+input       count  gcc  mine  (instructions executed in the function)
+0x00000000  count 0  gcc 5  mine 3
+0x00000001  count 1  gcc 11  mine 8
+0x00000007  count 3  gcc 21  mine 16
+0x80000000  count 1  gcc 166  mine 8
+0x000000FF  count 8  gcc 46  mine 36
+0x12345678  count 13  gcc 151  mine 56
+0xAAAAAAAA  count 16  gcc 166  mine 68
+0x0F0F0F0F  count 16  gcc 146  mine 68
+0xDEADBEEF  count 24  gcc 166  mine 100
+0xFFFFFFFF  count 32  gcc 166  mine 132
+total gcc 1044  mine 495
+results match
