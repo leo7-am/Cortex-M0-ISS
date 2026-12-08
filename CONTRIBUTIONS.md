@@ -121,3 +121,8 @@
   and how to reproduce them are in `programs/beat_gcc/README.md`. Same output on our
   simulator and refiss.
 - Test `tests/beat_gcc_popcount`.
+
+### Bonus: Beat GCC (Member A: Marwan Aboelnour)
+- Hand-written `popcount32` in `programs/beat_gcc_member_A/popcount32.s`: 16 bytes
+  against GCC's 22, and 495 instructions against 1044 on 10 inputs.
+- Test `tests/beat_gcc_a_popcount`. Same output and trace on our simulator and refiss.

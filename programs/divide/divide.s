@@ -1,48 +1,44 @@
-@ main(void) is not used: entry is _start.
-@
-@ CP1 program (Member A): HW3 problem 3 rewritten in Thumb.
-@ Reads a dividend and a divisor, rejects negative numbers and a zero divisor,
-@ then prints the quotient and remainder computed by shift-and-subtract
-@ (long division). Same messages and checks as the RARS version (3.s).
+@ Member A: HW3 problem 3 (division).
+@ Reads a dividend and a divisor and prints the quotient and remainder.
 
         .syntax unified
         .cpu    cortex-m0
         .thumb
 
         .section .vectors, "a"
-        .word   0x20040000              @ initial sp: top of RAM
-        .word   _start                  @ reset vector
+        .word   0x20040000
+        .word   _start
 
         .text
         .thumb_func
         .global _start
 _start:
         ldr     r0, =msg_dividend
-        svc     #0x11                   @ PUTS     (print_str)
-        svc     #0x15                   @ GETINT   (read_int) -> r0
-        movs    r4, r0                  @ r4 = dividend   (s0 in RARS)
+        svc     #0x11
+        svc     #0x15
+        movs    r4, r0
 
         ldr     r0, =msg_divisor
         svc     #0x11
         svc     #0x15
-        movs    r5, r0                  @ r5 = divisor    (s1 in RARS)
+        movs    r5, r0
 
         cmp     r4, #0
-        blt     negative                @ dividend < 0
+        blt     negative
         cmp     r5, #0
-        blt     negative                @ divisor < 0
-        beq     zero                    @ divisor == 0 (same flags as the cmp above)
+        blt     negative
+        beq     zero
 
         movs    r0, r4
         movs    r1, r5
-        bl      udiv                    @ r0 = quotient, r1 = remainder
-        movs    r4, r0                  @ r4 = quotient   (s2 in RARS)
-        movs    r5, r1                  @ r5 = remainder  (s3 in RARS)
+        bl      udiv
+        movs    r4, r0
+        movs    r5, r1
 
         ldr     r0, =msg_quotient
         svc     #0x11
         movs    r0, r4
-        svc     #0x12                   @ PUTINT   (print_int)
+        svc     #0x12
         ldr     r0, =msg_newline
         svc     #0x11
 
@@ -65,29 +61,23 @@ zero:
 
 exit:
         movs    r0, #0
-        svc     #0x00                   @ EXIT 0
+        svc     #0x00
 
-@ udiv: unsigned division by shift-and-subtract.
-@   in:  r0 = dividend, r1 = divisor (both checked non-negative, divisor != 0)
-@   out: r0 = quotient, r1 = remainder
-@ For each dividend bit from 31 down to 0: shift the remainder left and bring
-@ that bit in; if remainder >= divisor, subtract and set that quotient bit.
-@ RARS pulls the bit out with srl + andi. Thumb shifts it out of the top of
-@ r0 into the Carry flag (lsls) and adds it into the remainder (adcs).
+@ udiv: r0 / r1 -> r0 = quotient, r1 = remainder
         .thumb_func
 udiv:
         push    {r4, lr}
-        movs    r2, #0                  @ r2 = quotient   (t0 in RARS)
-        movs    r3, #0                  @ r3 = remainder  (t1 in RARS)
-        movs    r4, #32                 @ r4 = bits left
+        movs    r2, #0
+        movs    r3, #0
+        movs    r4, #32
 udiv_loop:
-        lsls    r2, r2, #1              @ quotient <<= 1, making room for this bit
-        lsls    r0, r0, #1              @ C = next dividend bit (bit 31 first)
-        adcs    r3, r3                  @ remainder = (remainder << 1) | C
+        lsls    r2, r2, #1
+        lsls    r0, r0, #1              @ C = next dividend bit
+        adcs    r3, r3                  @ remainder = remainder * 2 + C
         cmp     r3, r1
-        bcc     udiv_next               @ remainder < divisor (unsigned): skip
-        subs    r3, r3, r1              @ remainder -= divisor
-        adds    r2, #1                  @ set this quotient bit
+        bcc     udiv_next
+        subs    r3, r3, r1
+        adds    r2, #1
 udiv_next:
         subs    r4, #1
         bne     udiv_loop

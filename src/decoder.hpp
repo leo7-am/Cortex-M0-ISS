@@ -1,6 +1,6 @@
-// decoder.hpp - Thumb (ARMv6-M) decoder and disassembler. 
+// decoder.hpp - Thumb (ARMv6-M) decoder and disassembler.
 // decode() turns one instruction into an Insn. --disasm prints it with
-// disasm(); at CP2 the executor will switch on Insn::op the same way.
+// disasm(), and execute() switches on Insn::op.
 #pragma once
 #include <cstdint>
 #include <string>

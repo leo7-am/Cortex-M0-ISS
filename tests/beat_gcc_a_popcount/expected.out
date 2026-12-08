@@ -1,0 +1,10 @@
+0x00000000  bits 0  gcc 5  mine 3
+0x00000001  bits 1  gcc 11  mine 8
+0x00000007  bits 3  gcc 21  mine 16
+0x80000000  bits 1  gcc 166  mine 8
+0x000000FF  bits 8  gcc 46  mine 36
+0x12345678  bits 13  gcc 151  mine 56
+0xAAAAAAAA  bits 16  gcc 166  mine 68
+0x0F0F0F0F  bits 16  gcc 146  mine 68
+0xDEADBEEF  bits 24  gcc 166  mine 100
+0xFFFFFFFF  bits 32  gcc 166  mine 132

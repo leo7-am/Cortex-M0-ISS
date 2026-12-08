@@ -1,9 +1,6 @@
-// execute.cpp - runs ONE instruction (members A and B add their instructions here).
-// The machine (machine.cpp) calls execute() once per instruction with r[15] = its address.
-// Read the top of machine.hpp first: it lists the functions to use and THE RULE
-// (no register or flag changes before you know the instruction won't fault).
-
-// For now only the course skeleton's three instructions are here: MOVS #imm8, B and SVC.
+// execute.cpp - runs one instruction: loads, stores, LDM/STM, PUSH/POP here (Member A),
+// everything else in alu.cpp (Member B). Called once per instruction with r[15] = its address.
+// THE RULE: no register or flag changes before we know the instruction won't fault.
 #include "machine.hpp"
 #include "decoder.hpp"
 #include "alu.hpp"
@@ -35,7 +32,7 @@ void execute()
         svc(in.imm);
         break;
 
-    //Member A: loads and stores 
+    // Member A: loads and stores
     // Address = base register + immediate. For the sp forms the decoder already
     // set rn = 13 (sp) so they work the same way
     case LDR_IMM:
