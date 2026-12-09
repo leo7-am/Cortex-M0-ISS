@@ -4,3 +4,6 @@ iss.pdb
 *.o
 __MACOSX/
 .DS_Store
+*.elf
+comparison/build/
+comparison/harness/thumb/*.objdump

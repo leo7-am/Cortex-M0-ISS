@@ -103,6 +103,22 @@
   with `--cpu m0` and `--cpu m0plus` to get the CPI on both cores. Its output and trace
   match refiss on both cores.
 
+### Member B: Adham Abotarboush
+- Comparison study (`comparison/`): wrote the four programs (string length, bubble sort of 20
+  words, recursive Fibonacci of 15, sum of sixteen 64-bit integers) by hand in Thumb and in
+  RV32I, and once in C. `comparison/measure.py` builds every version, measures `.text` sizes
+  with `readelf -SW`, runs the Thumb versions on our simulator on both cores (INSTRET and
+  CYCLES, with the measuring overhead removed and checked against the trace) and the RV32I
+  versions in RARS, and writes `comparison/results.md`. The table and the three largest
+  differences are in `comparison/report.md`.
+- The CPI of the four comparison programs on the M0 and the M0+, for the cycle counting
+  extension.
+- Large C program bonus (`programs/calc/`): an integer calculator in bare-metal C with
+  variables, operator precedence, built-in functions and error messages, 501 lines without the
+  runtime, comments or blank lines. No libraries: it has its own division because the M0 has
+  none. Same output on our simulator and refiss.
+- Test program `tests/beat_gcc_b_popcount`.
+
 ### Member C: Farah Habib
 - Debugging aids extension: TRACE_ON, TRACE_OFF, DUMP_MEM and RAND are in `machine.cpp`
   (written for CP2).
@@ -126,3 +142,11 @@
 - Hand-written `popcount32` in `programs/beat_gcc_member_A/popcount32.s`: 16 bytes
   against GCC's 22, and 495 instructions against 1044 on 10 inputs.
 - Test `tests/beat_gcc_a_popcount`. Same output and trace on our simulator and refiss.
+
+### Bonus: Beat GCC (Member B: Adham Abotarboush)
+- Hand-written `popcount32` in `programs/beat_gcc_member_B/popcount32.s` using
+  popcount(x) = x - (x >> 1) - (x >> 2) - ..., a 3-instruction loop. 12 bytes against GCC
+  -O2's 24 (`readelf -SW`), and fewer instructions for every input: 3 x the bit length of x
+  against GCC's 6 + 5 x the bit length. 594 against 1044 on the 10 test inputs.
+- `measure_popcount.s` measures both with INSTRET and checks them on 1000 RAND inputs; the
+  results and how to reproduce them are in `programs/beat_gcc_member_B/README.md`.

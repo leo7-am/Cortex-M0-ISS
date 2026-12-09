@@ -1,0 +1,60 @@
+calc: integer calculator, type help
+> help
+integers only: + - * / % ^ ( ) and < > <= >= == !=
+name = expr   stores a variable; ans is the last result
+functions: abs min max gcd lcm sqrt fib isprime
+commands: vars help quit
+> 2 + 3 * 4
+14
+> (2 + 3) * 4
+20
+> 2 ^ 3 ^ 2
+512
+> -7 / 2
+-3
+> -7 % 2
+-1
+> 100 / 7 * 7 + 100 % 7
+100
+> x = 12
+x = 12
+> y = x * x - 4
+y = 140
+> y / (x - 12)
+    ^ error: division by zero
+> gcd(84, 36) + lcm(4, 6)
+24
+> sqrt(2147483647)
+46340
+> fib(30)
+832040
+> isprime(97) + isprime(91)
+1
+> min(3, -5) * max(2, abs(-9))
+-45
+> x < y
+1
+> ans + 1
+2
+> z + 1
+  ^ error: unknown variable
+> foo(3)
+  ^ error: unknown function
+> gcd(1)
+  ^ error: wrong number of arguments
+> 3 + * 4
+      ^ error: unexpected symbol
+> (1 + 2
+  ^ error: missing )
+> 2 ^ -1
+    ^ error: negative power
+> 7 $ 3
+    ^ error: unknown symbol
+> 2147483647 + 1
+-2147483648
+> vars
+ans = -2147483648
+x = 12
+y = 140
+> quit
+bye: 27 lines, 8 errors

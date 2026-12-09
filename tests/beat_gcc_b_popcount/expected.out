@@ -1,0 +1,12 @@
+0x00000000  bits 0  gcc 5  mine 3
+0x00000001  bits 1  gcc 11  mine 3
+0x00000007  bits 3  gcc 21  mine 9
+0x80000000  bits 1  gcc 166  mine 96
+0x000000FF  bits 8  gcc 46  mine 24
+0x12345678  bits 13  gcc 151  mine 87
+0xAAAAAAAA  bits 16  gcc 166  mine 96
+0x0F0F0F0F  bits 16  gcc 146  mine 84
+0xDEADBEEF  bits 24  gcc 166  mine 96
+0xFFFFFFFF  bits 32  gcc 166  mine 96
+total  gcc 1044  mine 594
+same result as GCC on 20 RAND inputs

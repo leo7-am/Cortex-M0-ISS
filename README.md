@@ -53,6 +53,13 @@ make test-ours     # our own tests in tests/
 | `src/execute.cpp`, `src/alu.cpp` | the instructions |
 | `src/machine.cpp` | memory, loader, reset, fetch loop, faults, SVC services, trace, cycles |
 | `src/iss.cpp` | command line |
-| `programs/` | our CP1 Thumb programs and the extension demo, with their dumps |
+| `programs/` | our CP1 Thumb programs, the extension demos, the Beat GCC versions and `calc` (the large C program), with their dumps |
+| `comparison/` | the Thumb vs RV32I comparison study: sources, harnesses, `measure.py`, `results.md` and `report.md` |
 | `tests/` | our test programs |
 | `public-tests/` | the course's public tests and `run_tests.py` |
+
+## Sources
+
+We wrote the simulator from the ARMv6-M Architecture Reference Manual and the handout, and used
+refiss only as a black box to compare outputs and traces. We did not use or read any other
+simulator.
