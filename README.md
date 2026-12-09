@@ -61,5 +61,4 @@ make test-ours     # our own tests in tests/
 ## Sources
 
 We wrote the simulator from the ARMv6-M Architecture Reference Manual and the handout, and used
-refiss only as a black box to compare outputs and traces. We did not use or read any other
-simulator.
+refiss only as a black box to compare outputs and traces.
